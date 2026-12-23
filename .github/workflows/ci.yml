@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches-ignore: [main, "gh-readonly-queue/**"]
+  merge_group:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/dev' }}
+
+jobs:
+  ci:
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    uses: onemorerebuild/gauntlet/.github/workflows/stages.yml@main
+    secrets: inherit
