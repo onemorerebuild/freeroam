@@ -3,20 +3,17 @@
   lib,
   stdenv,
   autoPatchelfHook,
-  fetchurl,
   nodejs_26,
+  pins,
   source,
 }:
 let
   minimum = lib.removePrefix ">=" (lib.importJSON (source + "/apps/roam/package.json")).engines.node;
 
-  official = stdenv.mkDerivation rec {
+  official = stdenv.mkDerivation {
     pname = "nodejs-official";
-    version = "26.15.1";
-    src = fetchurl {
-      url = "https://nodejs.org/dist/v${version}/node-v${version}-linux-x64.tar.xz";
-      sha256 = "382e7f8a496c242fcfa2063d23d7904cb5b0629a6cb059e26548f047511e41ae";
-    };
+    inherit (pins._meta.node) version;
+    src = pins.node;
     nativeBuildInputs = [ autoPatchelfHook ];
     buildInputs = [ stdenv.cc.cc.lib ];
     dontConfigure = true;
@@ -32,7 +29,7 @@ let
     '';
     doInstallCheck = true;
     installCheckPhase = ''
-      test "$($out/bin/node --version)" = "v${version}"
+      test "$($out/bin/node --version)" = "v$version"
     '';
     meta = {
       description = "Node.js from nodejs.org";

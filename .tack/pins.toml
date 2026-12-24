@@ -1,6 +1,13 @@
 [tack]
 recomposable = true
 
+[inputs.node]
+url = "https://nodejs.org/dist/{tag}/node-{tag}-linux-x64.tar.xz"
+type = "fixed"
+unpack = "tarball"
+tag = "v26.{version}"
+tags_from = "github:nodejs/node"
+
 [inputs.nixpkgs]
 url = "github:NixOS/nixpkgs/nixos-unstable"
 

@@ -37,4 +37,4 @@ In any other flake, add `overlays.default` to your nixpkgs and take `pkgs.pi`. A
 
 ## Update
 
-In the devenv, `update` moves pi and nixpkgs to their newest commit.
+In the devenv, `update` moves pi, nixpkgs and Node.js to the newest version.

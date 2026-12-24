@@ -36,6 +36,8 @@ stdenv.mkDerivation {
       path: _: "${tarballs}/earendil-works-${baseNameOf path}-${release}.tgz"
     ) (lib.intersectAttrs repoPackages (packagesIn (lock + "/package-lock.json")));
   };
+  # Stops when a package does not support our version of Node.js, see node.nix.
+  npmInstallFlags = [ "--engine-strict" ];
   npmRebuildFlags = [ "--ignore-scripts" ];
 
   nativeBuildInputs = [

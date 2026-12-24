@@ -15,7 +15,7 @@ let
 
   shared = {
     inherit source release version;
-    nodejs = callPackage ./shared/node.nix { };
+    nodejs = callPackage ./shared/node.nix { inherit pins; };
     pi-env = callPackage ./shared/pi-env.nix { };
     tarballs = callPackage ./shared/build.nix { };
     install = callPackage ./shared/install.nix;
