@@ -5,6 +5,7 @@
   importNpmLock,
   makeWrapper,
   nodejs,
+  nukeReferences,
   source,
   tarballs,
   release,
@@ -44,6 +45,7 @@ stdenv.mkDerivation {
     nodejs
     importNpmLock.npmConfigHook
     makeWrapper
+    nukeReferences
   ]
   ++ nativeBuildInputs;
   buildInputs = [ nodejs ] ++ buildInputs;
@@ -51,8 +53,10 @@ stdenv.mkDerivation {
   dontBuild = true;
   dontStrip = true;
 
+  # .package-lock.json names every .tgz. nuke-refs removes that, or Nix installs all of those as well.
   installPhase = ''
     runHook preInstall
+    nuke-refs node_modules/.package-lock.json
     mkdir -p "$out/lib/${pname}"
     cp -R package.json node_modules "$out/lib/${pname}/"
     runHook postInstall

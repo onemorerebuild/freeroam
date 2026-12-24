@@ -23,7 +23,7 @@ let
 
   packages = {
     pi = callPackage ./pi/package.nix { };
-    pi-roam = callPackage ./pi-roam/package.nix { };
+    pi-roam = callPackage ./pi-roam/package.nix { git = pkgs.gitMinimal; };
     pi-durable = callPackage ./pi-durable/package.nix { };
     chord = callPackage ./chord/package.nix { };
   };

@@ -35,6 +35,14 @@ follows = { nixpkgs = "nixpkgs" }
 
 In any other flake, add `overlays.default` to your nixpkgs and take `pkgs.pi`. A `follows` in `flake.nix` does nothing: the pins are in `.tack`, not in `inputs`.
 
+## With another git
+
+Pi Roam has a small git for its agents, without `git send-email` and `git grep -P`. A git that is already on your `PATH` is used first. To build in another one:
+
+```nix
+pi-roam.override { git = pkgs.git; }
+```
+
 ## Update
 
 In the devenv, `update` moves pi, nixpkgs and Node.js to the newest version.
