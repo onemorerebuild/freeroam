@@ -23,6 +23,18 @@ Or as an input of your flake, with the packages in `packages.x86_64-linux`, the 
 inputs.freeroam.url = "github:onemorerebuild/freeroam/dev";
 ```
 
+## With your own nixpkgs
+
+The packages bring the nixpkgs they were tested with. To build them with yours, use `follows` if you pin with [tack](https://github.com/manic-systems/tack):
+
+```toml
+[inputs.freeroam]
+url = "github:onemorerebuild/freeroam/dev"
+follows = { nixpkgs = "nixpkgs" }
+```
+
+In any other flake, add `overlays.default` to your nixpkgs and take `pkgs.pi`. A `follows` in `flake.nix` does nothing: the pins are in `.tack`, not in `inputs`.
+
 ## Update
 
 In the devenv, `update` moves pi and nixpkgs to their newest commit.
