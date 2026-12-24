@@ -5,25 +5,20 @@
   source,
 }:
 let
-  place = "packages/env";
-  inherit (lib.importJSON (source + "/${place}/package.json")) version;
+  src = builtins.path {
+    name = "pi-env-source";
+    path = source + "/packages/env";
+  };
 in
 pkgsStatic.rustPlatform.buildRustPackage {
   pname = "pi-env";
-  inherit version;
-  src = builtins.path {
-    name = "pi-env-source";
-    path = source + "/${place}/daemon";
-  };
-  cargoLock.lockFile = builtins.path { path = source + "/${place}/daemon/Cargo.lock"; };
+  inherit (lib.importJSON (src + "/package.json")) version;
+  inherit src;
+  sourceRoot = "pi-env-source/daemon";
+  cargoLock.lockFile = src + "/daemon/Cargo.lock";
 
   # nixpkgs turns AWS_LC_SYS_USE_SYSTEM on, but pi builds its own copy of AWS-LC.
-  preBuild = ''
-    echo '{ "version": "${version}" }' > ../package.json
-    export AWS_LC_SYS_USE_SYSTEM=0
-  '';
-
-  doCheck = false;
+  preBuild = "export AWS_LC_SYS_USE_SYSTEM=0";
 
   meta = {
     description = "Runs commands and terminals for Pi Durable and Pi Roam";
