@@ -2,7 +2,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const wanted = ["pi-durable", "pi-roam"];
+const wanted = ["chord", "pi-durable", "pi-roam"];
 const [source, target] = process.argv.slice(2);
 const read = (...path) => JSON.parse(readFileSync(join(source, ...path), "utf8"));
 

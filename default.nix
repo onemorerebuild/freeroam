@@ -25,6 +25,7 @@ let
     pi = callPackage ./pi/package.nix { };
     pi-roam = callPackage ./pi-roam/package.nix { };
     pi-durable = callPackage ./pi-durable/package.nix { };
+    chord = callPackage ./chord/package.nix { };
   };
 in
 {

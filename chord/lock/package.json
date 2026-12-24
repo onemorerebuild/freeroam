@@ -1,0 +1,7 @@
+{
+  "name": "chord-install",
+  "private": true,
+  "dependencies": {
+    "@earendil-works/chord": "file:chord.tgz"
+  }
+}

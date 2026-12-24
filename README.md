@@ -7,8 +7,9 @@
 | `pi` | A coding agent for the terminal |
 | `pi-roam` | Pi Roam, a shared space where people and agents work together |
 | `pi-durable` | The library Pi Roam runs its agents on, in `lib/pi-durable/node_modules` |
+| `chord` | The library Pi Roam itself is built on, in `lib/chord/node_modules` |
 
-They are built from the same commit, and have the same version. Pi Roam already contains Pi Durable, so you only need that one to build something of your own.
+All four are built from the same commit, and have the same version. Pi Roam already contains Pi Durable and Chord, so you only need those two to build something of your own.
 
 ## Use it
 

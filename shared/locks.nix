@@ -8,6 +8,7 @@ let
   ours = lib.fileset.toSource {
     root = ../.;
     fileset = lib.fileset.unions [
+      ../chord/lock
       ../pi-durable/lock
       ../pi-roam/lock
     ];
