@@ -1,11 +1,13 @@
-# Installs a package from its lock, with the packages built here instead of those of npm.
+# An npm install of one package: pi's own packages come from build.nix, the others from npm.
 {
   lib,
   stdenv,
   importNpmLock,
   makeWrapper,
   nodejs,
+  source,
   tarballs,
+  release,
   pname,
   version,
   lock,
@@ -17,7 +19,12 @@
   installCheckPhase ? null,
 }:
 let
-  inLock = lib.importJSON (lock + "/package-lock.json");
+  packagesIn = lockfile: (lib.importJSON lockfile).packages;
+
+  # In the lock of the pi repository, its own packages are links.
+  repoPackages = lib.filterAttrs (_: entry: entry.link or false) (
+    packagesIn (source + "/package-lock.json")
+  );
 in
 stdenv.mkDerivation {
   inherit pname version;
@@ -25,13 +32,10 @@ stdenv.mkDerivation {
 
   npmDeps = importNpmLock {
     npmRoot = lock;
-    packageSourceOverrides = lib.filterAttrs (place: _: inLock.packages ? ${place}) (
-      lib.mapAttrs' (
-        name: tarball: lib.nameValuePair "node_modules/@earendil-works/${name}" "${tarball}/${name}.tgz"
-      ) tarballs
-    );
+    packageSourceOverrides = lib.mapAttrs (
+      path: _: "${tarballs}/earendil-works-${baseNameOf path}-${release}.tgz"
+    ) (lib.intersectAttrs repoPackages (packagesIn (lock + "/package-lock.json")));
   };
-  npmFlags = [ "--legacy-peer-deps" ];
   npmRebuildFlags = [ "--ignore-scripts" ];
 
   nativeBuildInputs = [
@@ -62,10 +66,7 @@ stdenv.mkDerivation {
     inherit description;
     homepage = "https://pi.dev";
     license = lib.licenses.mit;
-    platforms = [
-      "aarch64-linux"
-      "x86_64-linux"
-    ];
+    platforms = [ "x86_64-linux" ];
     sourceProvenance = with lib.sourceTypes; [
       fromSource
       binaryNativeCode

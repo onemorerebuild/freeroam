@@ -9,13 +9,12 @@
   ripgrep,
   wl-clipboard,
   xclip,
-  version,
+  source,
   release,
-  lock,
 }:
 install {
   pname = "pi";
-  inherit version lock;
+  lock = source + "/packages/coding-agent/install-lock";
   description = "Coding agent for the terminal";
   mainProgram = "pi";
   nativeBuildInputs = [ autoPatchelfHook ];

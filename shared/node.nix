@@ -1,28 +1,21 @@
-# The one of nixpkgs, or that of nodejs.org while nixpkgs is older than Pi Roam needs.
+# Node.js from nixpkgs, or from nodejs.org while the one in nixpkgs is too old for Pi Roam.
 {
   lib,
   stdenv,
   autoPatchelfHook,
   fetchurl,
   nodejs_26,
-  minimum,
-  pin,
+  source,
 }:
 let
-  inherit (pin) version;
-  system =
-    {
-      x86_64-linux = "linux-x64";
-      aarch64-linux = "linux-arm64";
-    }
-    .${stdenv.hostPlatform.system};
+  minimum = lib.removePrefix ">=" (lib.importJSON (source + "/apps/roam/package.json")).engines.node;
 
-  official = stdenv.mkDerivation {
+  official = stdenv.mkDerivation rec {
     pname = "nodejs-official";
-    inherit version;
+    version = "26.15.1";
     src = fetchurl {
-      url = "https://nodejs.org/dist/v${version}/node-v${version}-${system}.tar.xz";
-      sha256 = pin.sha256.${system};
+      url = "https://nodejs.org/dist/v${version}/node-v${version}-linux-x64.tar.xz";
+      sha256 = "382e7f8a496c242fcfa2063d23d7904cb5b0629a6cb059e26548f047511e41ae";
     };
     nativeBuildInputs = [ autoPatchelfHook ];
     buildInputs = [ stdenv.cc.cc.lib ];
@@ -46,10 +39,7 @@ let
       homepage = "https://nodejs.org";
       license = lib.licenses.mit;
       mainProgram = "node";
-      platforms = [
-        "aarch64-linux"
-        "x86_64-linux"
-      ];
+      platforms = [ "x86_64-linux" ];
       sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
     };
   };

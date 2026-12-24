@@ -1,4 +1,4 @@
-// Writes the locks of the packages upstream has none for: locks.mjs <source> <directory>
+// Makes the package-lock.json files that the pi repository does not have: locks.mjs <source> <directory>
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -15,7 +15,6 @@ const workspaces = new Map(
   links.map(([name]) => [name, { spec: `file:${name.split("/").at(-1)}.tgz`, integrity: "" }]),
 );
 
-rmSync(target, { recursive: true, force: true });
 for (const name of wanted) {
   const made = releaseLock(lock, new Map(links).get(`@earendil-works/${name}`), workspaces);
   const packages = Object.fromEntries(
@@ -29,9 +28,11 @@ for (const name of wanted) {
     private: true,
     dependencies: packages[""].dependencies,
   };
+  const directory = join(target, name, "lock");
   const write = (file, value) =>
-    writeFileSync(join(target, name, file), `${JSON.stringify(value, null, 2)}\n`);
-  mkdirSync(join(target, name), { recursive: true });
+    writeFileSync(join(directory, file), `${JSON.stringify(value, null, 2)}\n`);
+  rmSync(directory, { recursive: true, force: true });
+  mkdirSync(directory, { recursive: true });
   write("package.json", root);
   write("package-lock.json", { ...made, name: root.name, packages: { ...packages, "": root } });
 }
