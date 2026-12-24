@@ -1,5 +1,5 @@
 // Makes the package-lock.json files that the pi repository does not have: locks.mjs <source> <directory>
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const wanted = ["chord", "pi-durable", "pi-roam"];
@@ -31,7 +31,6 @@ for (const name of wanted) {
   const directory = join(target, name, "lock");
   const write = (file, value) =>
     writeFileSync(join(directory, file), `${JSON.stringify(value, null, 2)}\n`);
-  rmSync(directory, { recursive: true, force: true });
   mkdirSync(directory, { recursive: true });
   write("package.json", root);
   write("package-lock.json", { ...made, name: root.name, packages: { ...packages, "": root } });

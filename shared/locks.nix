@@ -5,6 +5,10 @@
   source,
 }:
 let
+  new = runCommand "new-locks" { nativeBuildInputs = [ nodejs ]; } ''
+    node --disable-warning=ExperimentalWarning ${./locks.mjs} ${source} $out
+  '';
+
   ours = lib.fileset.toSource {
     root = ../.;
     fileset = lib.fileset.unions [
@@ -14,10 +18,9 @@ let
     ];
   };
 in
-runCommand "locks" { nativeBuildInputs = [ nodejs ]; } ''
-  node --disable-warning=ExperimentalWarning ${./locks.mjs} ${source} made
-  diff -r made ${ours} || {
-    echo "The lock directories do not belong to the commit of pi in .tack. Run: update" >&2
+runCommand "locks" { passthru = { inherit new; }; } ''
+  diff -r ${new} ${ours} || {
+    echo "The lock directories are out of date. Run: locks" >&2
     exit 1
   }
   touch $out

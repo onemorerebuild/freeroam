@@ -66,8 +66,6 @@ stdenv.mkDerivation {
   doInstallCheck = installCheckPhase != null;
   inherit installCheckPhase;
 
-  passthru = { inherit nodejs; };
-
   meta = {
     inherit description;
     homepage = "https://pi.dev";
