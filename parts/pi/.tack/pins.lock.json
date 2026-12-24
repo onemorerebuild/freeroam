@@ -1,0 +1,28 @@
+{
+  "$declared": {
+    "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable",
+    "source": "github:earendil-works/pi/main"
+  },
+  "nixpkgs": {
+    "type": "github",
+    "owner": "NixOS",
+    "repo": "nixpkgs",
+    "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+    "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+    "lastModified": 1797460341,
+    "public": true
+  },
+  "source": {
+    "type": "github",
+    "owner": "earendil-works",
+    "repo": "pi",
+    "rev": "abee09669143c56ea71eb318fb3a870ca963970b",
+    "narHash": "sha256-dXviC1nbZTTA8jhPv6WSXhxNtvL3Mm6Kk7lj6iO6ryk=",
+    "lastModified": 1798137748,
+    "archive": {
+      "hash": "sha256-vYtpw/Eoz68VCJ6qp6lDoav21ic8giy6rzgQoiwOINE=",
+      "outHash": "sha256-wFsyFj3VwIu1/y/tA9GO/oeNweo4GfQ3UaOa4/grzVk="
+    },
+    "public": true
+  }
+}

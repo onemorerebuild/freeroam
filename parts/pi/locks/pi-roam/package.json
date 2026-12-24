@@ -1,0 +1,7 @@
+{
+  "name": "pi-roam-install",
+  "private": true,
+  "dependencies": {
+    "@earendil-works/pi-roam": "file:pi-roam.tgz"
+  }
+}
