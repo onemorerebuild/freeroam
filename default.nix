@@ -16,6 +16,7 @@ let
   shared = {
     inherit source release version;
     nodejs = callPackage ./shared/node.nix { inherit pins; };
+    patched = callPackage ./patches { };
     pi-env = callPackage ./shared/pi-env.nix { };
     tarballs = callPackage ./shared/build.nix { };
     install = callPackage ./shared/install.nix;
@@ -33,6 +34,7 @@ in
 
   checks = {
     locks = callPackage ./shared/locks.nix { };
+    patches = callPackage ./patches/test.nix { };
     pi-roam = callPackage ./pi-roam/test.nix { };
     pi-durable = callPackage ./pi-durable/test.nix { };
   };

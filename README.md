@@ -1,6 +1,6 @@
 # freeroam
 
-[pi](https://pi.dev) and what comes with it, built from source and tested. The packages are stock: no patches and no settings.
+[pi](https://pi.dev) and what comes with it, built from source and tested. There are no settings in the packages. Only what is in [patches](patches/README.md) is different from pi itself: newer versions of npm packages with a security problem.
 
 | Package | What |
 | --- | --- |

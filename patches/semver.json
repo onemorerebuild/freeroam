@@ -1,0 +1,7 @@
+{
+  "package": "semver",
+  "from": "7.8.5",
+  "to": "7.8.6",
+  "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+  "why": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6"
+}

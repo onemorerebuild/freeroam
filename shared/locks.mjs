@@ -1,16 +1,16 @@
-// Makes the package-lock.json files that the pi repository does not have: locks.mjs <source> <directory>
+// Makes the package-lock.json files that the pi repository does not have: locks.mjs <source> <lock> <directory>
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const wanted = ["chord", "pi-durable", "pi-roam"];
-const [source, target] = process.argv.slice(2);
-const read = (...path) => JSON.parse(readFileSync(join(source, ...path), "utf8"));
+const [source, lockfile, target] = process.argv.slice(2);
+const read = (...path) => JSON.parse(readFileSync(join(...path), "utf8"));
 
 const { releaseLock } = await import(join(source, "apps/roam/scripts/release-lock.ts"));
-const lock = read("package-lock.json");
+const lock = read(lockfile);
 const links = Object.values(lock.packages)
   .filter((entry) => entry.link)
-  .map((entry) => [read(entry.resolved, "package.json").name, entry.resolved]);
+  .map((entry) => [read(source, entry.resolved, "package.json").name, entry.resolved]);
 const workspaces = new Map(
   links.map(([name]) => [name, { spec: `file:${name.split("/").at(-1)}.tgz`, integrity: "" }]),
 );

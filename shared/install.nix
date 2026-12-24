@@ -6,6 +6,7 @@
   makeWrapper,
   nodejs,
   nukeReferences,
+  patched,
   source,
   tarballs,
   release,
@@ -31,12 +32,14 @@ stdenv.mkDerivation {
   inherit pname version;
   src = lib.cleanSource lock;
 
-  npmDeps = importNpmLock {
-    npmRoot = lock;
-    packageSourceOverrides = lib.mapAttrs (
-      path: _: "${tarballs}/earendil-works-${baseNameOf path}-${release}.tgz"
-    ) (lib.intersectAttrs repoPackages (packagesIn (lock + "/package-lock.json")));
-  };
+  npmDeps = importNpmLock (
+    patched lock
+    // {
+      packageSourceOverrides = lib.mapAttrs (
+        path: _: "${tarballs}/earendil-works-${baseNameOf path}-${release}.tgz"
+      ) (lib.intersectAttrs repoPackages (packagesIn (lock + "/package-lock.json")));
+    }
+  );
   # Stops when a package does not support our version of Node.js, see node.nix.
   npmInstallFlags = [ "--engine-strict" ];
   npmRebuildFlags = [ "--ignore-scripts" ];

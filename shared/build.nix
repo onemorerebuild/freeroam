@@ -5,6 +5,7 @@
   fetchurl,
   importNpmLock,
   nodejs,
+  patched,
   pi-env,
   source,
   version,
@@ -25,7 +26,7 @@ stdenv.mkDerivation {
   inherit version;
   src = source;
 
-  npmDeps = importNpmLock { npmRoot = source; };
+  npmDeps = importNpmLock (patched source);
   npmRebuildFlags = [ "--ignore-scripts" ];
   nativeBuildInputs = [
     nodejs
