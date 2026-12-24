@@ -1,0 +1,7 @@
+{
+  "name": "pi-durable-install",
+  "private": true,
+  "dependencies": {
+    "@earendil-works/pi-durable": "file:pi-durable.tgz"
+  }
+}

@@ -6,4 +6,8 @@ inputs:
     flake: false
 
 imports:
-  - loadout/profiles/base
+  - loadout/bases/default
+  - loadout/languages/nix
+  - loadout/languages/nix/tack.nix
+  - loadout/languages/shell
+  - ./parts/pi

@@ -1,0 +1,6 @@
+[inputs.nixpkgs]
+url = "github:NixOS/nixpkgs/nixos-unstable"
+
+[inputs.source]
+url = "github:earendil-works/pi/main"
+type = "fetch"
