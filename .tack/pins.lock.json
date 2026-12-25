@@ -1,6 +1,7 @@
 {
   "$declared": {
     "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable",
+    "node": "https://nodejs.org/dist/{tag}/node-{tag}-linux-x64.tar.xz",
     "source": "github:earendil-works/pi/main"
   },
   "nixpkgs": {
@@ -11,6 +12,14 @@
     "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
     "lastModified": 1797460341,
     "public": true
+  },
+  "node": {
+    "type": "fixed",
+    "url": "https://nodejs.org/dist/v26.15.1/node-v26.15.1-linux-x64.tar.xz",
+    "sha256": "sha256-OC5/iklsJC/PogY9I9eQTLWwYppssFniZUjwR1EeQa4=",
+    "unpack": "tarball",
+    "tag": "v26.15.1",
+    "version": "26.15.1"
   },
   "source": {
     "type": "github",

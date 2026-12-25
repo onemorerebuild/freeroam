@@ -1,26 +1,27 @@
 {
-  description = "Packages of others, built and tested by us";
+  description = "Packages from: 'https://github.com/earendil-works'
+
+    Packages:
+
+    - Pi
+    - Pi-roam
+    - Pi-Durable
+    - Chord";
 
   outputs =
-    _:
+    args:
     let
-      merge = builtins.foldl' (all: part: all // part) { };
-      each =
-        output:
-        builtins.listToAttrs (
-          map
-            (system: {
-              name = system;
-              value = merge (map (part: part.${output}) (builtins.attrValues (import ./parts system)));
-            })
-            [
-              "x86_64-linux"
-              "aarch64-linux"
-            ]
-        );
+      pins = (import ./.tack) { overrides = args.tackOverrides or { }; };
+      all = import ./. {
+        inherit pins;
+        system = "x86_64-linux";
+      };
     in
     {
-      packages = each "packages";
-      checks = each "checks";
+      packages.x86_64-linux = all.packages;
+      checks.x86_64-linux = all.checks;
+
+      # Builds the packages with your own nixpkgs, see the README.
+      overlays.default = final: _: (import ./. { pkgs = final; }).packages;
     };
 }

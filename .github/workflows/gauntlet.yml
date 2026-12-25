@@ -1,4 +1,4 @@
-name: CI
+name: Gauntlet
 
 on:
   push:
@@ -9,10 +9,10 @@ permissions:
   contents: read
 
 jobs:
-  ci:
+  gauntlet:
     permissions:
       contents: read
       actions: read
       id-token: write
-    uses: onemorerebuild/gauntlet/.github/workflows/stages.yml@main
+    uses: onemorerebuild/gauntlet/.github/workflows/verify.yml@dev
     secrets: inherit

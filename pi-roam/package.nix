@@ -6,16 +6,14 @@
   nodejs,
   openssh,
   ripgrep,
-  version,
   release,
-  lock,
 }:
 install {
   pname = "pi-roam";
-  inherit version lock;
+  lock = ./lock;
   description = "Shared space where people and agents work together";
   mainProgram = "pi-roam";
-  # Last on PATH, so that agents find the versions of the machine first.
+  # --suffix puts these last: a git or node that is already on your PATH is used first.
   postInstall = ''
     makeWrapper ${lib.getExe nodejs} "$out/bin/pi-roam" \
       --add-flags "$out/lib/pi-roam/node_modules/@earendil-works/pi-roam/dist/pi-roam.js" \

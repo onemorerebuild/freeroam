@@ -4,13 +4,3 @@ updates:
     directory: /
     schedule:
       interval: daily
-
-  - package-ecosystem: npm
-    directory: /parts/pi/locks/pi-durable
-    schedule:
-      interval: daily
-
-  - package-ecosystem: npm
-    directory: /parts/pi/locks/pi-roam
-    schedule:
-      interval: daily
