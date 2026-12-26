@@ -11,6 +11,8 @@
 
 All four are built from the same commit, and have the same version. Pi Roam already contains Pi Durable and Chord, so you only need those two to build something of your own.
 
+One plugin for Pi Roam is our own. [`pi-roam-nixos`](plugins/nixos/README.md) makes your projects and settings from a file.
+
 ## Use it
 
 ```sh
@@ -21,6 +23,16 @@ Or as an input of your flake, with the packages in `packages.x86_64-linux`, the 
 
 ```nix
 inputs.freeroam.url = "github:onemorerebuild/freeroam/dev";
+```
+
+## Use a plugin
+
+Pi Roam loads the plugins that `pi.json` names. In `/etc/pi/pi.json` nobody can switch them off:
+
+```nix
+environment.etc."pi/pi.json".text = builtins.toJSON {
+  plugins.sources = [ inputs.freeroam.packages.x86_64-linux.pi-roam-nixos ];
+};
 ```
 
 ## With your own nixpkgs
