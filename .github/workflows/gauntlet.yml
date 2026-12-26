@@ -14,5 +14,5 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: onemorerebuild/gauntlet/.github/workflows/verify.yml@dev
+    uses: onemorerebuild/gauntlet/.github/workflows/verify.yml@v0.1.0
     secrets: inherit
