@@ -1,0 +1,7 @@
+{
+  "$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+  "name": "nixos",
+  "version": "0.1.0",
+  "title": "NixOS",
+  "description": "Makes projects and their settings from a file."
+}

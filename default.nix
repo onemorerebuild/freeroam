@@ -27,6 +27,9 @@ let
     pi-roam = callPackage ./pi-roam/package.nix { git = pkgs.gitMinimal; };
     pi-durable = callPackage ./pi-durable/package.nix { };
     chord = callPackage ./chord/package.nix { };
+    # Not `nixos`: nixpkgs has a function with that name, and the overlay would replace it.
+    pi-roam-nixos = callPackage ./plugins/package.nix { plugin = ./plugins/nixos; };
+    pi-roam-restart = callPackage ./plugins/package.nix { plugin = ./plugins/restart; };
   };
 in
 {
@@ -37,5 +40,8 @@ in
     patches = callPackage ./patches/test.nix { };
     pi-roam = callPackage ./pi-roam/test.nix { };
     pi-durable = callPackage ./pi-durable/test.nix { };
+    plugins = callPackage ./plugins/e2e.nix { };
   };
+
+  tests.plugins = callPackage ./plugins/test.nix { };
 }

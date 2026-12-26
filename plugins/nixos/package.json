@@ -1,0 +1,13 @@
+{
+  "name": "pi-roam-nixos",
+  "version": "0.1.0",
+  "description": "Makes projects and their settings from a file.",
+  "keywords": [
+    "pi-roam-plugin"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "peerDependencies": {
+    "@earendil-works/pi-roam": "^1.11.0"
+  }
+}
