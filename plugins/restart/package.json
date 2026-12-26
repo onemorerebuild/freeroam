@@ -1,0 +1,17 @@
+{
+  "name": "pi-roam-restart",
+  "version": "0.1.0",
+  "description": "Restarts Pi Roam when no session is working.",
+  "keywords": [
+    "pi-roam-plugin"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./contract": "./contract.ts",
+    "./contract.server": "./contract.server.ts"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-roam": "^1.11.0"
+  }
+}

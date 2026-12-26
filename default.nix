@@ -29,6 +29,7 @@ let
     chord = callPackage ./chord/package.nix { };
     # Not `nixos`: nixpkgs has a function with that name, and the overlay would replace it.
     pi-roam-nixos = callPackage ./plugins/package.nix { plugin = ./plugins/nixos; };
+    pi-roam-restart = callPackage ./plugins/package.nix { plugin = ./plugins/restart; };
   };
 in
 {

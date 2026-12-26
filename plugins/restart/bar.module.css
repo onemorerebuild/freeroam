@@ -1,0 +1,31 @@
+/* The page is as high as the window, so it has to make room. */
+:global(#root):has(.bar) {
+  display: flex;
+  flex-direction: column;
+}
+
+:global(#root):has(.bar) :global([data-frame]) {
+  flex: 1;
+  block-size: auto;
+  min-block-size: 0;
+}
+
+.bar {
+  order: -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--semantic-dimension-space-gap-medium);
+  padding: var(--semantic-dimension-space-padding-small)
+    var(--semantic-dimension-space-padding-large);
+  background: var(--semantic-color-background-fill-primary-negative);
+  color: var(--semantic-color-text-on-primary-fill);
+  font: var(--semantic-typography-ui-label);
+}
+
+.bar .now {
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentcolor;
+}

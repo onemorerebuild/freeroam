@@ -1,0 +1,7 @@
+{
+  "$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+  "name": "restart",
+  "version": "0.1.0",
+  "title": "Restart",
+  "description": "Restarts Pi Roam when no session is working."
+}

@@ -11,7 +11,7 @@
 
 All four are built from the same commit, and have the same version. Pi Roam already contains Pi Durable and Chord, so you only need those two to build something of your own.
 
-One plugin for Pi Roam is our own. [`pi-roam-nixos`](plugins/nixos/README.md) makes your projects and settings from a file.
+Two plugins for Pi Roam are our own. [`pi-roam-nixos`](plugins/nixos/README.md) makes your projects and settings from a file. [`pi-roam-restart`](plugins/restart/README.md) restarts Pi Roam when no session is working.
 
 ## Use it
 
