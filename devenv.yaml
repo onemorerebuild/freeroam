@@ -10,3 +10,10 @@ imports:
   - loadout/languages/nix
   - loadout/languages/nix/tack.nix
   - loadout/languages/shell
+  - loadout/languages/javascript
+  - loadout/linters/data/check-json.nix
+  - loadout/linters/data/taplo.nix
+  - loadout/linters/data/yamllint.nix
+  - loadout/linters/github/actionlint.nix
+  - loadout/linters/markdown/lychee.nix
+  - loadout/linters/markdown/markdownlint.nix
