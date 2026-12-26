@@ -40,6 +40,7 @@ in
     patches = callPackage ./patches/test.nix { };
     pi-roam = callPackage ./pi-roam/test.nix { };
     pi-durable = callPackage ./pi-durable/test.nix { };
+    plugins = callPackage ./plugins/e2e.nix { };
   };
 
   tests.plugins = callPackage ./plugins/test.nix { };
