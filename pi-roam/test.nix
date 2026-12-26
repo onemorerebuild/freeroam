@@ -7,7 +7,8 @@
 testers.runNixOSTest {
   name = "pi-roam";
   nodes.machine = {
-    virtualisation.memorySize = 2048;
+    # Pi Roam uses up to 1.7 GB for a moment, when it builds its plugins at the start.
+    virtualisation.memorySize = 4096;
     environment.systemPackages = [ pi-roam ];
     users.users.check.isNormalUser = true;
   };
